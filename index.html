@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Special Ikku ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Audio Player (Alfaaz) -->
+  <audio id="bgMusic" src="media/alfaaz.mp3" loop></audio>
+  <button class="music-btn" id="musicBtn" title="Play/Pause Alfaaz">
+    🎵 <span id="musicText">Play Alfaaz</span>
+  </button>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- PAGE 1: Welcome -->
+    <section class="page active" id="page1">
+      <div class="card">
+        <span class="badge">✨ Made With Love & Effort</span>
+        <h1 class="script-title">Hey Ikku... ❤️</h1>
+        <p class="subtitle">
+          Meri zindagi ki sabse khaas online dost <strong>Iqra</strong> ke liye ek chhota sa nahi, balki poora dil se banaya hua surprise.
+        </p>
+        <p class="hint">Headphones laga lo, thoda waqt nikalo, aur aaram se dekho 🎧</p>
+        <div class="page-tag">Page 1 of 10</div>
+        <button class="btn-next" onclick="nextPage()">Shuru Karein →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Heartfelt Letter -->
+    <section class="page" id="page2">
+      <div class="card">
+        <h2 class="script-title">Kyun Ho Tum Khaas?</h2>
+        <div class="letter-box">
+          <p>
+            Pata nahi kab aur kaise, par bina roz mile bhi tum meri daily routine ka sabse khoobsurat hissa ban gayi ho.
+          </p>
+          <p>
+            Duniya mein log bahut hain, par mere liye dosti ka matlab bheed nahi—sirf <strong>tum</strong> ho. Chahe din kitna bhi thaka hua ya bura kyun na ho, tumhara ek message ya ek Snap sab kuch theek kar deta hai.
+          </p>
+          <p class="highlight">
+            "Distance doesn't matter when someone means everything. You'll always be my first priority, Ikku."
+          </p>
+        </div>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Aage Chalo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Our Journey Timeline -->
+    <section class="page" id="page3">
+      <div class="card">
+        <h2 class="script-title">Our Beautiful Bond</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-content">
+              <h4>1. Pehli Baat</h4>
+              <p>Shayad socha nahi tha ki ek online dost itni close ho jayegi.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-content">
+              <h4>2. Daily Snaps & Baatein</h4>
+              <p>Dheere-dheere tumhare snaps aur messages din ka best part ban gaye.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-content">
+              <h4>3. First Priority</h4>
+              <p>Aaj halat ye hai ki mere liye 'Iqra' sabse upar hai — hamesha.</p>
+            </div>
+          </div>
+        </div>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Reasons Dekho →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Interactive Flip Cards -->
+    <section class="page" id="page4">
+      <div class="card">
+        <h2 class="script-title">Why I Adore You</h2>
+        <p class="mini-note">Har card par tap karke dekho ✨</p>
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">01 💖</div>
+              <div class="flip-back">Tumhari smile genuinely sabse cute hai!</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">02 🌸</div>
+              <div class="flip-back">Tum bina bole hi meri vibe samajh jati ho.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">03 ✨</div>
+              <div class="flip-back">Tumhari care aur loyalty ekdum pure hai.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">04 🤍</div>
+              <div class="flip-back">Tum sirf friend nahi, mera safe space ho.</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Photos Dekho →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: 2 Photos Slider -->
+    <section class="page" id="page5">
+      <div class="card">
+        <h2 class="script-title">My Favourite 2 Clicks</h2>
+        <div class="media-slider">
+          <div class="photo-slide active-slide">
+            <img src="media/photo1.jpg" alt="Ikku Photo 1" />
+            <p class="caption">Ye wali photo dil ke bahut kareeb hai ✨</p>
+          </div>
+          <div class="photo-slide">
+            <img src="media/photo2.jpg" alt="Ikku Photo 2" />
+            <p class="caption">Hamesha aise hi chamakti rehna Ikku ❤️</p>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button class="small-btn" onclick="changePhoto(-1)">❮ Prev Photo</button>
+          <span id="photoCounter">1 / 2</span>
+          <button class="small-btn" onclick="changePhoto(1)">Next Photo ❯</button>
+        </div>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">15 Snaps →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: 15 Snap Videos Slider -->
+    <section class="page" id="page6">
+      <div class="card">
+        <h2 class="script-title">Our 15 Snap Memories</h2>
+        <p class="mini-note">Buttons se saari 15 snaps play karo 🎥</p>
+        <div class="video-wrapper">
+          <video id="snapVideo" src="media/snap1.mp4" controls playsinline></video>
+          <p class="caption" id="videoCaption">Snap #1 — Cute Moment 💖</p>
+        </div>
+        <div class="slider-controls">
+          <button class="small-btn" onclick="changeVideo(-1)">❮ Prev</button>
+          <span id="videoCounter">1 / 15</span>
+          <button class="small-btn" onclick="changeVideo(1)">Next ❯</button>
+        </div>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Chhota Quiz →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: Cute Quiz -->
+    <section class="page" id="page7">
+      <div class="card">
+        <h2 class="script-title">Ek Chhota Sa Sawal 😉</h2>
+        <p class="subtitle">Mere liye meri <strong>First Priority</strong> kaun hai?</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQuiz(this, false)">Duniya ke baaki log</button>
+          <button class="quiz-btn" onclick="checkQuiz(this, true)">Sirf aur sirf Ikku ❤️</button>
+          <button class="quiz-btn" onclick="checkQuiz(this, false)">Mera Phone</button>
+        </div>
+        <p id="quizFeedback" class="quiz-feedback"></p>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Open When →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: Open When Messages -->
+    <section class="page" id="page8">
+      <div class="card">
+        <h2 class="script-title">Open When... 💌</h2>
+        <p class="mini-note">Jis mood mein ho, us par tap karo:</p>
+        <div class="envelope-list">
+          <button class="env-btn" onclick="showEnvMsg('sad')">😔 Jab tum sad ho</button>
+          <button class="env-btn" onclick="showEnvMsg('miss')">🥺 Jab mujhe miss karo</button>
+          <button class="env-btn" onclick="showEnvMsg('happy')">😊 Jab tum happy ho</button>
+        </div>
+        <div class="env-box" id="envBox">
+          <p id="envText">Upar koi bhi button dabao...</p>
+        </div>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Promises →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: My Promises -->
+    <section class="page" id="page9">
+      <div class="card">
+        <h2 class="script-title">My Promises To You</h2>
+        <ul class="promise-list">
+          <li>🤍 Chahe kitna bhi busy rahoon, tumhare liye waqt hamesha hoga.</li>
+          <li>🤍 Tumhe kabhi akela feel nahi hone dunga.</li>
+          <li>🤍 Har chhoti-badi khushi aur tension mein tumhara saath dunga.</li>
+          <li>🤍 Kabhi bhi bina baat ke badlunga nahi — promise!</li>
+        </ul>
+        <div class="nav-btns">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="nextPage()">Last Page →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 10: Final Surprise -->
+    <section class="page" id="page10">
+      <div class="card">
+        <h2 class="script-title">Thank You, Ikku 🤍</h2>
+        <p class="subtitle">
+          Itna sab padhne aur dekhne ke liye shukriya. Tum meri life ka sabse khoobsurat hissa ho.
+        </p>
+        <p class="final-quote">
+          "Chahe kitna bhi waqt beet jaye, meri <strong>Iqra (Ikku)</strong> hamesha mere liye sabse pehle rahegi."
+        </p>
+        <button class="surprise-btn" onclick="triggerHeartShower()">Send Lots of Love ❤️</button>
+        <div class="nav-btns" style="margin-top: 16px;">
+          <button class="btn-prev" onclick="prevPage()">← Back</button>
+          <button class="btn-next" onclick="goToPage(1)">Replay ↺</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bottom Page Indicator -->
+  <div class="page-indicator" id="pageIndicator">Page 1 / 10</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

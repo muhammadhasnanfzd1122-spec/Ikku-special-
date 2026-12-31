@@ -1,0 +1,416 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #160824, #3a0f42, #731847);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 55px 15px 30px;
+  position: relative;
+}
+
+/* Progress Bar */
+.progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 200;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 10%;
+  background: linear-gradient(90deg, #ff4d79, #ffb3c6);
+  transition: width 0.4s ease;
+}
+
+/* Floating Hearts */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255, 117, 151, 0.55);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.35); opacity: 0; }
+}
+
+/* Music Button */
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 150;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+/* Container & Pages */
+.container {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 10;
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.55s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  background: rgba(255, 117, 151, 0.25);
+  border: 1px solid rgba(255, 117, 151, 0.5);
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.script-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 35px;
+  color: #ffd1dc;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #f4e6ec;
+  margin-bottom: 14px;
+}
+
+.hint, .mini-note, .page-tag {
+  font-size: 12px;
+  color: #ffadc2;
+  margin-bottom: 14px;
+}
+
+/* Letter Box */
+.letter-box {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 16px;
+  padding: 15px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  text-align: left;
+  margin-bottom: 18px;
+}
+.letter-box p { margin-bottom: 10px; }
+.highlight, .final-quote {
+  color: #ffd1dc;
+  font-style: italic;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Timeline */
+.timeline {
+  text-align: left;
+  border-left: 2px solid #ff85a2;
+  padding-left: 16px;
+  margin: 14px 0 18px 8px;
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+.tl-dot {
+  position: absolute;
+  left: -23px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff4d79;
+  box-shadow: 0 0 10px #ff4d79;
+}
+.tl-content h4 {
+  font-size: 14px;
+  color: #ffd1dc;
+  margin-bottom: 2px;
+}
+.tl-content p {
+  font-size: 12.5px;
+  color: #f2dfe7;
+}
+
+/* Flip Cards */
+.flip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+.flip-card {
+  height: 105px;
+  perspective: 800px;
+  cursor: pointer;
+}
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  font-size: 12.5px;
+}
+.flip-front {
+  background: rgba(255, 117, 151, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 18px;
+  font-weight: 600;
+}
+.flip-back {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #ff85a2;
+  transform: rotateY(180deg);
+  color: #ffe3eb;
+}
+
+/* Photos & Video */
+.photo-slide { display: none; }
+.photo-slide.active-slide { display: block; animation: fadeIn 0.4s ease; }
+.photo-slide img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+.video-wrapper {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.video-wrapper video {
+  width: 100%;
+  max-height: 320px;
+  border-radius: 16px;
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  display: block;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.video-wrapper.paused .video-overlay,
+.video-wrapper.show-hud .video-overlay {
+  opacity: 1;
+}
+
+.sound-chip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 5;
+}
+.caption { font-size: 13px; color: #ffe3eb; margin-top: 8px; }
+.slider-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 18px;
+  font-size: 13px;
+}
+.small-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 18px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Quiz */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.quiz-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 11px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.quiz-btn.correct { background: #1e8e5a; border-color: #4ade80; }
+.quiz-btn.wrong { background: #9b2c2c; border-color: #f87171; }
+.quiz-feedback {
+  font-size: 13px;
+  min-height: 20px;
+  color: #ffd1dc;
+  margin-bottom: 12px;
+}
+
+/* Open When */
+.envelope-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.env-btn {
+  background: rgba(255, 117, 151, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 10px;
+  border-radius: 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.env-box {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 68px;
+  margin-bottom: 16px;
+  color: #ffe3eb;
+}
+
+/* Promises */
+.promise-list {
+  list-style: none;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin: 12px 0 18px;
+}
+.promise-list li { margin-bottom: 10px; }
+
+/* Buttons */
+.nav-btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.btn-next, .btn-prev, .surprise-btn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.btn-next, .surprise-btn {
+  background: linear-gradient(90deg, #ff4d79, #ff85a2);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(255, 77, 121, 0.45);
+}
+.surprise-btn {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+}
+.btn-prev {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.page-indicator {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #ffd1dc;
+  opacity: 0.85;
+  z-index: 10;
+}
